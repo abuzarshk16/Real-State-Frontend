@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bell Homes UK | Real Estate Group</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        :root { 
+            --navy: #002347; 
+            --accent: #004a99;
+            --smoke: #f8f9fa;
+        }
+        body { font-family: 'Inter', sans-serif; overflow-x: hidden; }
+        .bg-navy { background-color: var(--navy); }
+        .text-navy { color: var(--navy); }
+        
+        /* Navigation Styles */
+        .nav-link { position: relative; transition: color 0.3s; cursor: pointer;}
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0; height: 2px;
+            bottom: -4px; left: 0;
+            background-color: var(--accent);
+            transition: width 0.3s;
+        }
+        .nav-link:hover::after { width: 100%; }
+
+        /* Page Transitions */
+        .page-view { display: none; opacity: 0; transform: translateY(10px); transition: all 0.5s ease; }
+        .page-view.active { display: block; opacity: 1; transform: translateY(0); }
+
+        .property-img-container { overflow: hidden; height: 400px; position: relative; }
+        .property-img-container img { transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1); }
+        .group:hover img { transform: scale(1.08); }
+    </style>
+</head>
+<body class="bg-white">
+
+    <nav class="fixed w-full z-[100] bg-white border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex justify-between h-24 items-center">
+                <div class="cursor-pointer group" onclick="navigateTo('home')">
+                    <h1 class="text-2xl font-black tracking-tighter text-navy uppercase">
+                        Bell Homes <span class="font-light text-gray-400">UK</span>
+                    </h1>
+                </div>
+                
+                <div class="hidden md:flex space-x-12 items-center">
+                    <button onclick="navigateTo('home')" class="nav-link font-medium text-navy uppercase tracking-widest text-xs">Home</button>
+                    <button onclick="navigateTo('properties')" class="nav-link font-medium text-navy uppercase tracking-widest text-xs">Properties</button>
+                    <button onclick="navigateTo('about')" class="nav-link font-medium text-navy uppercase tracking-widest text-xs">About Us</button>
+                    <button onclick="navigateTo('contact')" class="bg-navy text-white px-8 py-3 text-xs uppercase tracking-widest font-bold hover:bg-black transition">Inquire</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="pt-24">
+        
+        <section id="home" class="page-view active">
+            <div class="relative h-[85vh] flex items-center bg-gray-900">
+                <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=1920" class="absolute inset-0 w-full h-full object-cover opacity-60">
+                <div class="relative max-w-7xl mx-auto px-6 text-white" data-aos="fade-right">
+                    <p class="uppercase tracking-[0.3em] text-sm mb-4 text-blue-300">Luxury Real Estate Specialists</p>
+                    <h2 class="text-6xl md:text-8xl font-light leading-tight mb-8">Elevating <br><b>Modern Living.</b></h2>
+                    <div class="flex space-x-6">
+                        <button onclick="navigateTo('properties')" class="border border-white px-10 py-4 hover:bg-white hover:text-black transition uppercase text-xs tracking-widest font-bold">Explore Collection</button>
+                        <a href="https://wa.me/440000000000" class="bg-white text-black px-10 py-4 hover:bg-gray-200 transition uppercase text-xs tracking-widest font-bold">Contact Agent</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="py-24 max-w-7xl mx-auto px-6">
+                <div class="flex justify-between items-end mb-16" data-aos="fade-up">
+                    <div>
+                        <h3 class="text-4xl font-light text-navy">Latest <b>Listings</b></h3>
+                        <p class="text-gray-400 uppercase tracking-widest text-[10px] mt-2">Recently added to our portfolio</p>
+                    </div>
+                    <button onclick="navigateTo('properties')" class="text-xs font-bold border-b-2 border-navy pb-1">VIEW ALL PROPERTIES</button>
+                </div>
+                <div id="home-properties-grid" class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                    </div>
+            </div>
+
+            <div class="py-32 max-w-7xl mx-auto px-6 border-t border-gray-100">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-24 items-center">
+                    <div data-aos="fade-up">
+                        <h3 class="text-4xl font-light text-navy mb-8">A Legacy of <br><b>Excellence</b></h3>
+                        <p class="text-gray-500 leading-relaxed mb-6">Bell Homes UK provides a bespoke approach to the property market. Whether you are looking to secure a luxury rental in Mayfair or list a multi-million pound estate, our team ensures discretion and results.</p>
+                        <div class="grid grid-cols-2 gap-8 pt-8">
+                            <div><h5 class="text-2xl font-bold text-navy">15+</h5><p class="text-[10px] uppercase tracking-widest text-gray-400">Years Experience</p></div>
+                            <div><h5 class="text-2xl font-bold text-navy">£2B+</h5><p class="text-[10px] uppercase tracking-widest text-gray-400">Value Managed</p></div>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4" data-aos="fade-left">
+                        <img src="https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?w=600" class="w-full h-64 object-cover rounded-sm">
+                        <img src="https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?w=600" class="w-full h-64 object-cover rounded-sm mt-12">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="properties" class="page-view py-20">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="border-b border-gray-100 pb-12 mb-16">
+                    <h2 class="text-5xl font-light text-navy mb-4">The <b>Portfolio</b></h2>
+                    <p class="text-gray-400 uppercase tracking-widest text-xs">Exclusively Curated Residencies</p>
+                </div>
+                <div id="full-properties-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
+                    </div>
+            </div>
+        </section>
+
+        <section id="property-detail" class="page-view py-20">
+            <div id="detail-content" class="max-w-7xl mx-auto px-6">
+                </div>
+        </section>
+
+        <section id="about" class="page-view py-20 bg-smoke">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-20 items-center">
+                    <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=1000" class="rounded-sm shadow-2xl">
+                    <div data-aos="fade-left">
+                        <h2 class="text-5xl font-light text-navy mb-8">Our <b>Philosophy</b></h2>
+                        <p class="text-gray-600 leading-relaxed mb-6">Founded on the principles of integrity and excellence, Bell Homes UK has grown to become a cornerstone of the UK property market. We don't just find houses; we secure investments and curate lifestyles.</p>
+                        <div class="border-l-4 border-navy pl-6 italic mb-6">"To provide a seamless real estate experience through unmatched expertise."</div>
+                        <p class="text-gray-600 mb-10">Our network spans across the major financial hubs of the UK, allowing us to connect sellers with qualified buyers faster than traditional agencies.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="page-view py-20">
+            <div class="max-w-4xl mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 class="text-5xl font-light text-navy mb-4">Connect <b>With Us</b></h2>
+                    <p class="text-gray-400">Personalized consultations available upon request</p>
+                </div>
+                <div class="bg-white shadow-2xl rounded-sm overflow-hidden flex flex-col md:flex-row border border-gray-100">
+                    <div class="bg-navy p-12 text-white md:w-1/3">
+                        <h4 class="text-xl font-bold mb-8">Contact Info</h4>
+                        <div class="space-y-8 text-sm opacity-80">
+                            <p>123 Knightsbridge, London, UK</p>
+                            <p>concierge@bellhomesuk.com</p>
+                            <p>+44 700 000 000</p>
+                        </div>
+                    </div>
+                    <div class="p-12 md:w-2/3">
+                        <form onsubmit="event.preventDefault(); alert('Message Sent!');" class="space-y-6">
+                            <input type="text" placeholder="Full Name" class="border-b border-gray-300 py-4 w-full outline-none focus:border-navy">
+                            <input type="email" placeholder="Email Address" class="border-b border-gray-300 py-4 w-full outline-none focus:border-navy">
+                            <textarea rows="4" placeholder="How can we help you?" class="border-b border-gray-300 py-4 w-full outline-none focus:border-navy"></textarea>
+                            <button class="bg-navy text-white px-12 py-4 text-xs uppercase tracking-[0.2em] font-black w-full hover:bg-black transition">Send Inquiry</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer class="bg-navy text-white py-20 mt-20">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-16 border-b border-white/10 pb-16">
+                <div>
+                    <h2 class="text-2xl font-black mb-6 uppercase">BELL HOMES UK</h2>
+                    <p class="text-sm opacity-50 leading-relaxed">The premier choice for luxury property acquisitions and management in the United Kingdom.</p>
+                </div>
+                <div>
+                    <h4 class="uppercase tracking-widest text-xs font-bold mb-6">Navigation</h4>
+                    <ul class="space-y-4 text-sm opacity-70">
+                        <li><button onclick="navigateTo('home')" class="hover:text-white">Home</button></li>
+                        <li><button onclick="navigateTo('properties')" class="hover:text-white">Properties</button></li>
+                        <li><button onclick="navigateTo('about')" class="hover:text-white">Our Philosophy</button></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="uppercase tracking-widest text-xs font-bold mb-6">Social</h4>
+                    <div class="flex space-x-6 text-sm opacity-70">
+                        <a href="#" class="hover:underline">Instagram</a>
+                        <a href="#" class="hover:underline">LinkedIn</a>
+                        <a href="https://wa.me/440000000000" class="hover:underline">WhatsApp</a>
+                    </div>
+                </div>
+            </div>
+            <p class="mt-10 text-center text-[10px] uppercase tracking-[0.4em] opacity-30">© 2026 Bell Homes UK Group</p>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true });
+
+        // DATABASE: Add more properties here
+        const propertiesData = [
+            {
+                id: 1,
+                title: "The Belgravia Estate",
+                price: "£8,250,000",
+                type: "For Sale",
+                location: "London",
+                img: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800",
+                desc: "A stunning white stucco-fronted house with private gardens.",
+                beds: 6, baths: 5, area: "5,400 sqft"
+            },
+            {
+                id: 2,
+                title: "Riverlight Penthouse",
+                price: "£5,500/mo",
+                type: "For Rent",
+                location: "Manchester",
+                img: "https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?w=800",
+                desc: "Panoramic views of the river. Modern and central.",
+                beds: 2, baths: 2, area: "1,800 sqft"
+            },
+            {
+                id: 3,
+                title: "Willow Creek Villa",
+                price: "£1,200,000",
+                type: "For Sale",
+                location: "Oxford",
+                img: "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=800",
+                desc: "Industrial style villa with massive gardens.",
+                beds: 4, baths: 3, area: "3,100 sqft"
+            }
+        ];
+
+        function renderUI() {
+            const homeGrid = document.getElementById('home-properties-grid');
+            const fullGrid = document.getElementById('full-properties-grid');
+            homeGrid.innerHTML = ''; fullGrid.innerHTML = '';
+
+            propertiesData.forEach((prop, index) => {
+                const card = `
+                    <div class="group cursor-pointer" onclick="showDetail(${prop.id})" data-aos="fade-up">
+                        <div class="property-img-container rounded-sm mb-6">
+                            <img src="${prop.img}" class="w-full h-full object-cover">
+                            <div class="absolute top-4 left-4 bg-white px-3 py-1 text-[10px] font-bold text-navy uppercase">${prop.type}</div>
+                        </div>
+                        <h4 class="text-xs uppercase tracking-widest text-blue-600 font-bold mb-2">${prop.location}</h4>
+                        <h3 class="text-2xl font-bold text-navy mb-1">${prop.title}</h3>
+                        <p class="text-xl font-light">${prop.price}</p>
+                    </div>
+                `;
+                if(index < 2) homeGrid.innerHTML += card;
+                fullGrid.innerHTML += card;
+            });
+        }
+
+        function showDetail(id) {
+            const prop = propertiesData.find(p => p.id === id);
+            const detailContainer = document.getElementById('detail-content');
+            const waLink = `https://wa.me/440000000000?text=Hi Bell Homes, I am interested in ${prop.title} (${prop.type}) for ${prop.price}.`;
+
+            detailContainer.innerHTML = `
+                <button onclick="navigateTo('properties')" class="mb-10 text-xs font-bold uppercase tracking-widest text-gray-400 hover:text-navy">← Back to Listings</button>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-16" data-aos="fade-in">
+                    <img src="${prop.img}" class="w-full rounded-sm shadow-xl">
+                    <div>
+                        <h4 class="text-blue-600 font-bold uppercase text-xs tracking-widest mb-4">${prop.location} • ${prop.type}</h4>
+                        <h1 class="text-5xl font-bold text-navy mb-6">${prop.title}</h1>
+                        <p class="text-3xl font-light mb-8">${prop.price}</p>
+                        <p class="text-gray-500 mb-10">${prop.desc}</p>
+                        <div class="grid grid-cols-3 gap-6 mb-12 border-y py-8">
+                            <div><p class="text-xl font-bold">${prop.beds}</p><p class="text-xs text-gray-400 uppercase">Beds</p></div>
+                            <div><p class="text-xl font-bold">${prop.baths}</p><p class="text-xs text-gray-400 uppercase">Baths</p></div>
+                            <div><p class="text-xl font-bold">${prop.area}</p><p class="text-xs text-gray-400 uppercase">Area</p></div>
+                        </div>
+                        <a href="${waLink}" target="_blank" class="bg-navy text-white block text-center py-5 uppercase text-xs font-black tracking-widest hover:bg-black transition">Inquire via WhatsApp</a>
+                    </div>
+                </div>
+            `;
+            navigateTo('property-detail');
+        }
+
+        function navigateTo(pageId) {
+            document.querySelectorAll('.page-view').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            window.scrollTo(0, 0);
+            AOS.refresh();
+        }
+
+        renderUI();
+    </script>
+</body>
+</html>
